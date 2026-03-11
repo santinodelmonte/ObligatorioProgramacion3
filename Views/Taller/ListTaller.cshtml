@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Obligatorio2Prog3.Models.Taller>
+
+@{
+    ViewData["Title"] = "Lista de Talleres";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Duración (Horas)</th>
+            <th>Capacidad Máxima</th>
+            <th>Docente Responsable</th>
+            <th>Sala</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var taller in Model)
+        {
+            <tr>
+                <td>@taller.Nombre</td>
+                <td>@taller.Tipo</td>
+                <td>@taller.DuracionHoras</td>
+                <td>@taller.CapacidadMaxima</td>
+                <td>@taller.DocenteResponsable.NombreCompleto</td>
+                <td>@taller.Sala.Identificador</td>
+                <td>
+                    <a asp-action="UpdateTaller" asp-route-id="@taller.TallerId" class="btn btn-warning">Editar</a>
+                    <form asp-action="DeleteTaller" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@taller.TallerId" />
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                    <a asp-action="DetailsTaller" asp-route-id="@taller.TallerId" class="btn btn-info">Detalles</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Obligatorio2Prog3.Models.Asistente>
+
+@{
+    ViewData["Title"] = "Asistentes que Nunca Usaron un Recurso";
+    var recursos = ViewData["Recursos"] as List<Obligatorio2Prog3.Models.Recurso>;
+    int selected = ViewData["SelectedRecursoId"] != null ? (int)ViewData["SelectedRecursoId"] : 0;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="AsistentesSinRecurso" method="get">
+    <div class="form-group">
+        <label for="recursoId">Recurso:</label>
+        <select name="recursoId" class="form-control">
+            <option value="">-- Selecciona un recurso --</option>
+            @foreach (var recurso in recursos)
+            {
+                if (recurso.RecursoId == selected)
+                {
+                    <option value="@recurso.RecursoId" selected="selected">
+                        @recurso.Tipo
+                    </option>
+                }
+                else
+                {
+                    <option value="@recurso.RecursoId">
+                        @recurso.Tipo
+                    </option>
+                }
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+</form>
+
+@if (Model != null)
+{
+    if (!Model.Any())
+    {
+        <p>No hay asistentes sin talleres con ese recurso.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre Completo</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.NombreCompleto</td>
+                        <td>@a.Email</td>
+                        <td>@a.Telefono</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+<a asp-action="ListAsistente" class="btn btn-secondary">Volver a Lista</a>

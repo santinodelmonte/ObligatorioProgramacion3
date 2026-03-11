@@ -1,0 +1,38 @@
+﻿@model Obligatorio2Prog3.Models.Sala
+
+@{
+    ViewData["Title"] = "Detalles de Sala";
+}
+
+<h2>Detalles de Sala: @Model.Identificador</h2>
+
+<div>
+    <p><strong>Centro Cultural:</strong> @Model.Centro.Nombre</p>
+    <p><strong>Capacidad Máxima:</strong> @Model.CapacidadMaxima</p>
+</div>
+
+<h3>Recursos Asignados</h3>
+@if (Model.RecursoSalas == null || !Model.RecursoSalas.Any())
+{
+    <p>No hay recursos asignados a esta sala.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Recurso</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rs in Model.RecursoSalas)
+            {
+                <tr>
+                    <td>@rs.Recurso.Tipo</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="ListSala" class="btn btn-secondary">Volver a la lista</a>

@@ -1,0 +1,21 @@
+﻿@model Obligatorio2Prog3.Models.Recurso
+
+@{
+    ViewData["Title"] = "Detalles del Recurso";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+    <h4>Recurso</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Tipo</dt>
+        <dd class="col-sm-10">@Model.Tipo</dd>
+
+        <dt class="col-sm-2">Disponible</dt>
+        <dd class="col-sm-10">@Model.Disponible ? "Sí" : "No"</dd>
+    </dl>
+</div>
+
+<a asp-action="ListRecurso" class="btn btn-secondary">Volver a la lista</a>

@@ -1,0 +1,61 @@
+﻿@model Obligatorio2Prog3.Models.Sala
+
+<div class="text-center">
+    <h1 class="display-4">Agregar Sala</h1>
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <form asp-controller="Sala" asp-action="AddSala" method="post">
+        <!-- Selector de CentroCultural -->
+        <div class="form-group">
+            <label asp-for="CentroCulturalId">Centro Cultural:</label>
+            <select asp-for="CentroCulturalId" class="form-control">
+                <option value="">-- Seleccione un centro cultural --</option>
+                @foreach (var centro in ViewData["CentrosCulturales"] as List<Obligatorio2Prog3.Models.CentroCultural>)
+                {
+                    <option value="@centro.CentroCulturalId"
+                            selected="@(centro.CentroCulturalId == Model.CentroCulturalId)">
+                        @centro.Nombre
+                    </option>
+                }
+            </select>
+            <span asp-validation-for="CentroCulturalId" class="text-danger"></span>
+        </div>
+
+        <!-- Identificador -->
+        <div class="form-group">
+            <label asp-for="Identificador"></label>
+            <input asp-for="Identificador" class="form-control" />
+            <span asp-validation-for="Identificador" class="text-danger"></span>
+        </div>
+
+        <!-- Capacidad -->
+        <div class="form-group">
+            <label asp-for="CapacidadMaxima"></label>
+            <input asp-for="CapacidadMaxima" class="form-control" />
+            <span asp-validation-for="CapacidadMaxima" class="text-danger"></span>
+        </div>
+
+        <!-- Selector de Recursos -->
+        <h4>Recursos disponibles</h4>
+        <div class="form-group">
+            @foreach (var recurso in ViewData["Recursos"] as List<Obligatorio2Prog3.Models.Recurso>)
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="recursosSeleccionados"
+                           value="@recurso.RecursoId" />
+                    <label class="form-check-label">@recurso.Tipo</label>
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary">Agregar Sala</button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

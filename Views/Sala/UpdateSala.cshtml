@@ -1,0 +1,70 @@
+﻿@model Obligatorio2Prog3.Models.Sala
+
+@{
+    ViewData["Title"] = "Editar Sala";
+}
+
+<h2>Editar Sala: @Model.Identificador</h2>
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form asp-action="UpdateSala" method="post">
+    <input type="hidden" asp-for="SalaId" />
+
+    <div class="form-group">
+        <label asp-for="CentroCulturalId">Centro Cultural</label>
+        <select asp-for="CentroCulturalId" class="form-control">
+            @foreach (var centro in ViewData["CentrosCulturales"] as List<Obligatorio2Prog3.Models.CentroCultural>)
+            {
+                <option value="@centro.CentroCulturalId"
+                        selected="@(centro.CentroCulturalId == Model.CentroCulturalId)">
+                    @centro.Nombre
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Identificador">Identificador</label>
+        <input asp-for="Identificador" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CapacidadMaxima">Capacidad Máxima</label>
+        <input asp-for="CapacidadMaxima" type="number" class="form-control" />
+    </div>
+
+    <h4>Recursos</h4>
+    <div class="form-group">
+        @* Mostrar primero los recursos ya asignados, marcados y sin condición de disponibilidad *@
+        @foreach (var asign in Model.RecursoSalas)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="recursosSeleccionados"
+                       value="@asign.RecursoId" checked />
+                <label class="form-check-label">
+                    @asign.Recurso.Tipo (Asignado)
+                </label>
+            </div>
+        }
+        @* Luego mostrar recursos disponibles no asignados *@
+        @foreach (var recurso in (ViewData["Recursos"] as List<Obligatorio2Prog3.Models.Recurso>).Where(r => r.Disponible))
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="recursosSeleccionados"
+                       value="@recurso.RecursoId" />
+                <label class="form-check-label">
+                    @recurso.Tipo (Disponible)
+                </label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a asp-action="ListSala" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

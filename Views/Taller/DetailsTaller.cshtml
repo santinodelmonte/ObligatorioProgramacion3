@@ -1,0 +1,39 @@
+﻿@model Obligatorio2Prog3.Models.Taller
+
+<h2>Detalles de Taller</h2>
+
+<div>
+    <h3>@Model.Nombre</h3>
+    <p><strong>Tipo:</strong> @Model.Tipo</p>
+    <p><strong>Duración:</strong> @Model.DuracionHoras</p>
+    <p><strong>Capacidad Máxima:</strong> @Model.CapacidadMaxima</p>
+    <p><strong>Docente:</strong> @Model.DocenteResponsable.NombreCompleto</p>
+    <p><strong>Sala:</strong> @Model.Sala.Identificador</p>
+    <p><strong>Calificación Promedio:</strong> @Model.CalificacionPromedio</p>
+</div>
+
+<h4>Asistentes Inscritos</h4>
+@if (Model.Asistentes == null || !Model.Asistentes.Any())
+{
+    <p>No hay asistentes registrados en este taller.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Asistente</th>
+                <th>Calificación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var at in Model.Asistentes)
+            {
+                <tr>
+                    <td>@at.Asistente.NombreCompleto</td>
+                    <td>@at.Calificacion</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

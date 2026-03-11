@@ -1,0 +1,23 @@
+﻿@model Obligatorio2Prog3.Models.Docente
+
+<div class="container mt-5">
+    <h1 class="display-4 text-center">Detalles del Docente</h1>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Nombre Completo:</h5>
+            <p class="card-text">@Model.NombreCompleto</p>
+
+            <h5 class="card-title">Especialidad:</h5>
+            <p class="card-text">@Model.Especialidad</p>
+
+            <h5 class="card-title">Teléfono:</h5>
+            <p class="card-text">@Model.Telefono</p>
+
+            <h5 class="card-title">Email:</h5>
+            <p class="card-text">@Model.Email</p>
+        </div>
+    </div>
+
+    <a asp-action="ListDocente" class="btn btn-secondary mt-4">Volver al listado</a>
+</div>

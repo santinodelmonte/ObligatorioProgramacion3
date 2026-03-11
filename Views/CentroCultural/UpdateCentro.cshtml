@@ -1,0 +1,55 @@
+﻿@model Obligatorio2Prog3.Models.CentroCultural
+
+@{
+    ViewData["Title"] = "Actualizar Centro Cultural";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="UpdateCentro" method="post">
+    <input type="hidden" asp-for="CentroCulturalId" />
+
+    <div class="form-group">
+        <label asp-for="Nombre" class="control-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Ciudad" class="control-label"></label>
+        <input asp-for="Ciudad" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Direccion" class="control-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Telefono" class="control-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="CoordinadorId" class="control-label">Coordinador</label>
+        <select asp-for="CoordinadorId" class="form-control">
+            <option value="">-- Selecciona un coordinador --</option>
+
+            @foreach (var coord in ViewData["Coordinadores"] as List<Coordinador>)
+            {
+                <option value="@coord.CoordinadorId" selected="@(coord.CoordinadorId == Model.CoordinadorId)">
+                    @coord.Nombre
+                </option>
+            }
+        </select>
+        <span asp-validation-for="CoordinadorId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar Centro</button>
+    <a asp-action="ListCentro" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

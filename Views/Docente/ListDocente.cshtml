@@ -1,0 +1,37 @@
+﻿@model List<Obligatorio2Prog3.Models.Docente>
+
+<div class="text-center">
+    <h1 class="display-4" style="font-size: 40px">Lista de Docentes</h1>
+
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre Completo</th>
+                <th>Especialidad</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>@d.DocenteId</td>
+                    <td>@d.NombreCompleto</td>
+                    <td>@d.Especialidad</td>
+                    <td>@d.Telefono</td>
+                    <td>@d.Email</td>
+                    <td>
+                        <form controller="Docente" method="post">
+                            <input type="hidden" name="id" asp-for="@d.DocenteId" />
+                            <a asp-action="UpdateDocente" class="btn btn-sm btn-primary" asp-route-idDocente="@d.DocenteId">Modificar</a>
+                            <input type="submit" value="Eliminar" asp-action="DeleteDocente" class="btn btn-sm btn-danger" />
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

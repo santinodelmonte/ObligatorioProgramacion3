@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Obligatorio2Prog3.Models.Sala>
+
+@{
+    ViewData["Title"] = "Lista de Salas";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Identificador</th>
+            <th>Capacidad Máxima</th>
+            <th>Centro Cultural</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sala in Model)
+        {
+            <tr>
+                <td>@sala.Identificador</td>
+                <td>@sala.CapacidadMaxima</td>
+                <td>@sala.Centro.Nombre</td>
+                <td>
+                    <a asp-action="UpdateSala" asp-route-id="@sala.SalaId" class="btn btn-warning">Editar</a>
+                    <form asp-action="DeleteSala" method="post" style="display:inline;">
+                        <a asp-action="DetailsSala" class="btn btn-sm btn-primary" asp-route-id="@sala.SalaId">Detalles</a>
+                        <input type="hidden" name="id" value="@sala.SalaId" />
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

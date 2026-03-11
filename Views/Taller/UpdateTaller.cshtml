@@ -1,0 +1,50 @@
+﻿@model Obligatorio2Prog3.Models.Taller
+
+@{
+    ViewData["Title"] = "Actualizar Taller";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="UpdateTaller" method="post">
+    <input type="hidden" asp-for="TallerId" />
+
+    <div class="form-group">
+        <label asp-for="Nombre" class="control-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Tipo" class="control-label"></label>
+        <input asp-for="Tipo" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DuracionHoras" class="control-label"></label>
+        <input asp-for="DuracionHoras" class="form-control" type="number" />
+        <span asp-validation-for="DuracionHoras" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CapacidadMaxima" class="control-label"></label>
+        <input asp-for="CapacidadMaxima" class="form-control" type="number" />
+        <span asp-validation-for="CapacidadMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="DocenteId">Docente Responsable</label>
+        <select asp-for="DocenteId" class="form-control" asp-items="@(ViewData["Docentes"] as IEnumerable<SelectListItem>)">
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="SalaId">Sala</label>
+        <select asp-for="SalaId" class="form-control" asp-items="@(ViewData["Salas"] as IEnumerable<SelectListItem>)">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar Taller</button>
+    <a asp-action="ListTaller" class="btn btn-secondary">Cancelar</a>
+</form>
+

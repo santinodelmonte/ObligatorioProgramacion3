@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Obligatorio2Prog3.Models.Coordinador>
+
+@{
+    ViewData["Title"] = "Lista de Coordinadores";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var coordinador in Model)
+        {
+            <tr>
+                <td>@coordinador.Nombre</td>
+                <td>@coordinador.Telefono</td>
+                <td>
+                    <form asp-action="DeleteCoordinador" method="post" style="display:inline;">
+                        <input type="hidden" name="CoordinadorId" value="@coordinador.CoordinadorId" />
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

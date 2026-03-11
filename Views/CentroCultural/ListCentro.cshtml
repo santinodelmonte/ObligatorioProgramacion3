@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Obligatorio2Prog3.Models.CentroCultural>
+
+@{
+    ViewData["Title"] = "Lista de Centros Culturales";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Ciudad</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var centro in Model)
+        {
+            <tr>
+                <td>@centro.Nombre</td>
+                <td>@centro.Ciudad</td>
+                <td>@centro.Direccion</td>
+                <td>@centro.Telefono</td>
+                <td>
+                    <a asp-action="UpdateCentro" asp-route-idCentro="@centro.CentroCulturalId" class="btn btn-warning">Editar</a>
+                    <form asp-action="DeleteCentro" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@centro.CentroCulturalId" />
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
